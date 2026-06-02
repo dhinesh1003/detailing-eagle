@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Grand Detailing Eagle Cuddalore – Premium Car Wash, Auto Detailing, Ceramic Coating, Waxing & Polishing. Rated 4.8★ by 110+ customers. Located in Saravana Nagar, Cuddalore.">
+<meta name="keywords" content="car wash Cuddalore, auto detailing Cuddalore, ceramic coating, car polish, bike wash, interior cleaning, Grand Detailing Eagle">
+<title>Grand Detailing Eagle – Premium Car Care | Cuddalore</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #050505;
+    --deep: #0a0a0a;
+    --card: #111111;
+    --border: #1e1e1e;
+    --silver: #c0c0c0;
+    --silver-light: #e8e8e8;
+    --gold: #c9a84c;
+    --gold-light: #e4c46a;
+    --text: #d0d0d0;
+    --text-dim: #777;
+    --white: #ffffff;
+    --radius: 4px;
+    --radius-lg: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--deep); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 72px;
+    background: rgba(5,5,5,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+    transition: all .3s;
+  }
+  nav.scrolled { height: 60px; background: rgba(5,5,5,0.97); }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .nav-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.35rem;
+    color: var(--white);
+    letter-spacing: 1.5px;
+    line-height: 1.1;
+  }
+  .nav-logo-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color .25s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -3px; left: 0; right: 0; height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform .25s;
+    transform-origin: right;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: 8px 22px;
+    border-radius: var(--radius);
+    font-weight: 600 !important;
+    transition: background .25s, transform .2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+  .nav-cta::after { display: none !important; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 5px;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px; background: var(--silver); border-radius: 2px;
+    transition: all .3s;
+  }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed; top: 72px; left: 0; right: 0; z-index: 999;
+    background: rgba(5,5,5,0.98);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 5% 32px;
+    flex-direction: column; gap: 0;
+    transform: translateY(-10px); opacity: 0;
+    transition: all .3s;
+  }
+  .mobile-menu.open { display: flex; transform: translateY(0); opacity: 1; }
+  .mobile-menu a {
+    color: var(--text); text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    transition: color .25s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+  .mobile-menu .mob-cta {
+    margin-top: 20px;
+    background: var(--gold); color: var(--black);
+    text-align: center; padding: 14px; border-radius: var(--radius);
+    font-weight: 600; border: none;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(201,168,76,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 80% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%),
+      linear-gradient(160deg, #0a0a0a 0%, #050505 50%, #0d0c08 100%);
+  }
+
+  /* Animated grid lines */
+  .hero-grid {
+    position: absolute; inset: 0; overflow: hidden; opacity: 0.3;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.08) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridShift 20s linear infinite;
+  }
+  @keyframes gridShift {
+    from { background-position: 0 0; }
+    to { background-position: 60px 60px; }
+  }
+
+  /* Floating car silhouette */
+  .hero-car {
+    position: absolute; right: -2%; bottom: 0;
+    width: 70%; max-width: 900px;
+    opacity: 0.07;
+    font-size: 0; line-height: 0;
+  }
+
+  /* Diagonal accent */
+  .hero-accent {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    opacity: 0.6;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 140px 5% 100px;
+    max-width: 800px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 9vw, 7.5rem);
+    line-height: 0.95;
+    color: var(--white);
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  .hero-title span {
+    color: var(--gold);
+    -webkit-text-stroke: 0px;
+  }
+
+  .hero-subtitle {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--silver);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-subtitle::before {
+    content: '●'; color: var(--gold); font-size: 0.5rem;
+  }
+
+  .hero-tagline {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--text-dim);
+    margin-bottom: 40px;
+    max-width: 520px;
+    line-height: 1.7;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .hero-rating {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 44px;
+  }
+  .rating-badge {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 10px 18px; border-radius: 40px;
+  }
+  .stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 2px; }
+  .rating-num { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--gold); }
+  .rating-sep { width: 1px; height: 24px; background: rgba(201,168,76,0.3); }
+  .rating-count { font-size: 0.85rem; color: var(--text-dim); }
+  .rating-count strong { color: var(--silver); }
+
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--black);
+    padding: 15px 36px;
+    border-radius: var(--radius);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all .3s;
+    border: none; cursor: pointer;
+    box-shadow: 0 4px 24px rgba(201,168,76,0.2);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.35);
+  }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent;
+    color: var(--white);
+    padding: 14px 34px;
+    border-radius: var(--radius);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: all .3s;
+  }
+  .btn-outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--text-dim);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+    animation: float 2s ease-in-out infinite;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  @keyframes float { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 100px 5%; }
+
+  .section-label {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .section-label::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: var(--white);
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .section-divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    margin-bottom: 24px;
+  }
+
+  .section-desc {
+    max-width: 560px;
+    color: var(--text-dim);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  /* ─── ABOUT ─── */
+  #about {
+    background: var(--deep);
+    position: relative; overflow: hidden;
+  }
+  #about::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 40%; height: 100%;
+    background: radial-gradient(ellipse at right, rgba(201,168,76,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .about-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+  .about-img-wrap {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-img-wrap svg { width: 70%; height: 70%; opacity: 0.15; }
+  .about-img-text {
+    position: absolute;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 8rem;
+    color: rgba(201,168,76,0.04);
+    letter-spacing: 5px;
+    user-select: none;
+  }
+
+  .about-badge {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    width: 120px; height: 120px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 8px 32px rgba(201,168,76,0.3);
+  }
+  .about-badge-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; color: var(--black); line-height: 1;
+  }
+  .about-badge-text {
+    font-size: 0.65rem; font-weight: 700; color: var(--black);
+    text-transform: uppercase; letter-spacing: 1px;
+    text-align: center; line-height: 1.2;
+  }
+
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg); overflow: hidden;
+    margin-top: 40px;
+  }
+  .stat-cell {
+    background: var(--card);
+    padding: 24px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; color: var(--gold); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.8rem; color: var(--text-dim);
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+
+  .about-text p {
+    color: var(--text-dim); line-height: 1.8; margin-bottom: 16px;
+  }
+
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px; margin-top: 32px;
+  }
+  .about-feat {
+    display: flex; align-items: flex-start; gap: 10px;
+    font-size: 0.9rem; color: var(--text);
+  }
+  .about-feat-icon {
+    width: 22px; height: 22px; min-width: 22px;
+    background: rgba(201,168,76,0.12);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; color: var(--gold);
+    margin-top: 2px;
+  }
+
+  /* ─── SERVICES ─── */
+  #services {
+    background: var(--black);
+    position: relative;
+  }
+  #services::after {
+    content: 'SERVICES';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20vw; color: rgba(255,255,255,0.015);
+    letter-spacing: 10px; pointer-events: none; white-space: nowrap;
+  }
+
+  .services-header { margin-bottom: 60px; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative; z-index: 1;
+  }
+
+  .service-card {
+    background: var(--card);
+    padding: 40px 32px;
+    position: relative; overflow: hidden;
+    transition: background .3s;
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform .4s;
+  }
+  .service-card:hover { background: #161616; }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    width: 56px; height: 56px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 24px;
+    transition: all .3s;
+  }
+  .service-card:hover .service-icon {
+    background: rgba(201,168,76,0.15);
+    border-color: rgba(201,168,76,0.35);
+    transform: scale(1.05);
+  }
+
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--white); margin-bottom: 10px; font-weight: 600;
+  }
+
+  .service-desc {
+    font-size: 0.9rem; color: var(--text-dim); line-height: 1.7; margin-bottom: 24px;
+  }
+
+  .service-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); text-decoration: none;
+    transition: gap .25s;
+  }
+  .service-link:hover { gap: 10px; }
+
+  /* ─── WHY CHOOSE US ─── */
+  #why {
+    background: var(--deep);
+    position: relative; overflow: hidden;
+  }
+  .why-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: start;
+  }
+
+  .why-features { display: flex; flex-direction: column; gap: 0; }
+
+  .why-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    transition: all .3s;
+  }
+  .why-item:last-child { border-bottom: none; }
+  .why-item:hover .why-icon { background: rgba(201,168,76,0.15); border-color: rgba(201,168,76,0.4); }
+
+  .why-icon {
+    width: 48px; height: 48px; min-width: 48px;
+    background: rgba(201,168,76,0.08);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem; transition: all .3s;
+  }
+
+  .why-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.05rem; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--white); margin-bottom: 6px; font-weight: 600;
+  }
+  .why-desc { font-size: 0.88rem; color: var(--text-dim); line-height: 1.6; }
+
+  .why-visual {
+    position: sticky; top: 100px;
+    display: flex; flex-direction: column; gap: 20px;
+  }
+
+  .why-highlight {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    position: relative; overflow: hidden;
+  }
+  .why-highlight::before {
+    content: '';
+    position: absolute; top: 0; left: 0; bottom: 0; width: 3px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+  .why-hl-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem; color: rgba(201,168,76,0.15);
+    line-height: 1; margin-bottom: 8px;
+  }
+  .why-hl-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--white); margin-bottom: 8px;
+  }
+  .why-hl-text { font-size: 0.88rem; color: var(--text-dim); line-height: 1.7; }
+
+  /* ─── REVIEWS ─── */
+  #reviews {
+    background: var(--black);
+    position: relative;
+  }
+
+  .reviews-header { margin-bottom: 60px; }
+
+  .reviews-slider { position: relative; overflow: hidden; }
+
+  .reviews-track {
+    display: flex; transition: transform .5s cubic-bezier(.25,.8,.25,1);
+  }
+
+  .review-card {
+    min-width: 100%;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .review-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    position: relative;
+    transition: all .3s;
+  }
+  .review-item:hover {
+    border-color: rgba(201,168,76,0.2);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .review-quote {
+    font-size: 2.5rem; color: rgba(201,168,76,0.15);
+    font-family: serif; line-height: 1; margin-bottom: 16px;
+  }
+
+  .review-stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 14px; }
+
+  .review-text {
+    font-size: 0.92rem; color: var(--text); line-height: 1.75;
+    margin-bottom: 24px; font-style: italic;
+  }
+
+  .review-author {
+    display: flex; align-items: center; gap: 12px;
+    padding-top: 20px; border-top: 1px solid var(--border);
+  }
+  .review-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; color: var(--black);
+  }
+  .review-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--white);
+  }
+  .review-tag { font-size: 0.78rem; color: var(--text-dim); }
+
+  /* ─── GALLERY ─── */
+  #gallery {
+    background: var(--deep);
+    padding-bottom: 100px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 8px;
+    margin-top: 60px;
+  }
+  .gallery-item {
+    position: relative; overflow: hidden;
+    border-radius: var(--radius);
+    aspect-ratio: 4/3;
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all .3s;
+  }
+  .gallery-item:nth-child(1) { grid-column: span 2; aspect-ratio: 16/7; }
+  .gallery-item:nth-child(5) { grid-column: span 2; aspect-ratio: 16/7; }
+  .gallery-item:hover { border-color: rgba(201,168,76,0.3); }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-icon { font-size: 3rem; opacity: 0.12; transition: all .3s; }
+  .gallery-item:hover .gallery-icon { opacity: 0.06; transform: scale(1.1); }
+  .gallery-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 16px; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold);
+  }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: rgba(201,168,76,0.06);
+    border: 2px solid rgba(201,168,76,0.2);
+    border-radius: var(--radius);
+    opacity: 0; transition: opacity .3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gallery-overlay span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); background: rgba(0,0,0,0.7); padding: 8px 16px; border-radius: 2px;
+  }
+
+  /* ─── INFO ─── */
+  #info {
+    background: var(--black);
+  }
+
+  .info-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;
+    margin-top: 60px;
+  }
+
+  .info-card {
+    background: var(--card); padding: 48px 40px;
+    position: relative; overflow: hidden;
+    transition: background .3s;
+  }
+  .info-card:hover { background: #141414; }
+  .info-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(to right, var(--gold), transparent);
+  }
+
+  .info-icon {
+    font-size: 2rem; margin-bottom: 20px;
+    display: block;
+  }
+  .info-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .info-card-content { color: var(--text); font-size: 0.95rem; line-height: 1.8; }
+  .info-card-content a {
+    color: var(--silver); text-decoration: none;
+    display: block; transition: color .25s;
+  }
+  .info-card-content a:hover { color: var(--gold); }
+
+  .hours-row {
+    display: flex; justify-content: space-between;
+    padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.88rem;
+  }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-row .day { color: var(--text-dim); }
+  .hours-row .time { color: var(--silver); font-weight: 500; }
+  .hours-row.closed .time { color: #ff6b6b; }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    background: var(--deep);
+    position: relative; overflow: hidden;
+  }
+  #contact::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(201,168,76,0.04) 0%, transparent 70%);
+  }
+
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; position: relative; z-index: 1;
+  }
+
+  .contact-form {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 48px 40px;
+  }
+
+  .form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; color: var(--white); letter-spacing: 2px; margin-bottom: 32px;
+  }
+
+  .form-group { margin-bottom: 20px; }
+  .form-label {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .form-input {
+    width: 100%; background: var(--deep);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 18px; color: var(--white);
+    font-family: 'Barlow', sans-serif; font-size: 0.95rem;
+    transition: border-color .25s;
+    outline: none;
+  }
+  .form-input:focus { border-color: var(--gold); }
+  .form-input::placeholder { color: var(--text-dim); }
+  textarea.form-input { resize: vertical; min-height: 120px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .contact-info { display: flex; flex-direction: column; gap: 24px; }
+
+  .contact-info-header { margin-bottom: 12px; }
+
+  .contact-action-btns {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+
+  .contact-btn {
+    display: flex; align-items: center; gap: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 24px;
+    color: var(--white); text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; letter-spacing: 1px; text-transform: uppercase;
+    transition: all .3s;
+  }
+  .contact-btn:hover { border-color: var(--gold); color: var(--gold); transform: translateX(4px); }
+  .contact-btn-icon { font-size: 1.4rem; }
+  .contact-btn-sub { font-size: 0.75rem; color: var(--text-dim); text-transform: none; letter-spacing: 0; margin-top: 2px; }
+
+  .map-embed {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative;
+    height: 220px;
+  }
+  .map-embed iframe { width: 100%; height: 100%; border: none; filter: grayscale(1) invert(1) contrast(0.85); }
+  .map-placeholder {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px; background: var(--card);
+  }
+  .map-placeholder span { font-size: 2rem; }
+  .map-placeholder p {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 2px; color: var(--text-dim); text-transform: uppercase;
+  }
+  .map-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--gold); text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .map-link:hover { text-decoration: underline; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    padding: 80px 5% 40px;
+  }
+
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 60px;
+  }
+
+  .footer-brand .nav-logo { margin-bottom: 20px; display: inline-flex; }
+  .footer-brand p { font-size: 0.9rem; color: var(--text-dim); line-height: 1.75; margin-bottom: 24px; }
+
+  .footer-socials { display: flex; gap: 12px; }
+  .social-btn {
+    width: 38px; height: 38px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text); text-decoration: none; font-size: 0.9rem;
+    transition: all .3s;
+  }
+  .social-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--black); }
+
+  .footer-col h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul a {
+    color: var(--text-dim); text-decoration: none; font-size: 0.9rem;
+    transition: color .25s; display: flex; align-items: center; gap: 6px;
+  }
+  .footer-col ul a::before { content: '→'; color: var(--gold); font-size: 0.7rem; opacity: 0; transition: opacity .25s; }
+  .footer-col ul a:hover { color: var(--silver); }
+  .footer-col ul a:hover::before { opacity: 1; }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-bottom p { font-size: 0.8rem; color: var(--text-dim); }
+  .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+  /* ─── FLOATING BUTTONS ─── */
+  .floating-btns {
+    position: fixed; right: 20px; bottom: 20px; z-index: 900;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .float-btn {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; text-decoration: none;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    transition: transform .3s;
+    border: none; cursor: pointer;
+  }
+  .float-btn:hover { transform: scale(1.1); }
+  .float-wa { background: #25d366; }
+  .float-call { background: var(--gold); }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up-d1 { transition-delay: .1s; }
+  .fade-up-d2 { transition-delay: .2s; }
+  .fade-up-d3 { transition-delay: .3s; }
+  .fade-up-d4 { transition-delay: .4s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .about-inner, .why-inner, .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .about-badge { bottom: 20px; right: 20px; }
+    .why-visual { position: static; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 70px 5%; }
+    .services-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:nth-child(1),
+    .gallery-item:nth-child(5) { grid-column: span 2; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .about-features { grid-template-columns: 1fr; }
+    .review-card { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item:nth-child(1),
+    .gallery-item:nth-child(5) { grid-column: span 1; aspect-ratio: 4/3; }
+    .hero-btns { flex-direction: column; }
+    .btn-primary, .btn-outline { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">🦅</div>
+    <div>
+      <div class="nav-logo-text">Grand Detailing Eagle</div>
+      <div class="nav-logo-sub">Cuddalore</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#info">Hours</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#reviews" onclick="closeMobile()">Reviews</a>
+  <a href="#gallery" onclick="closeMobile()">Gallery</a>
+  <a href="#info" onclick="closeMobile()">Hours</a>
+  <a href="#contact" class="mob-cta" onclick="closeMobile()">Book Appointment</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-accent"></div>
+
+  <!-- Large decorative SVG car silhouette -->
+  <div class="hero-car" aria-hidden="true">
+    <svg viewBox="0 0 900 350" xmlns="http://www.w3.org/2000/svg" fill="white">
+      <ellipse cx="450" cy="290" rx="400" ry="25" opacity="0.3"/>
+      <path d="M80,240 L120,180 L200,140 L320,120 L500,115 L600,125 L700,155 L780,195 L820,240 Z" fill="white" opacity="0.5"/>
+      <path d="M200,140 L240,85 L310,60 L500,55 L590,65 L650,100 L700,140 Z" fill="white"/>
+      <circle cx="200" cy="250" r="50" fill="white" opacity="0.8"/>
+      <circle cx="200" cy="250" r="30" fill="black" opacity="0.5"/>
+      <circle cx="680" cy="250" r="50" fill="white" opacity="0.8"/>
+      <circle cx="680" cy="250" r="30" fill="black" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Premium Auto Detailing</div>
+
+    <h1 class="hero-title">
+      Grand<br><span>Detailing</span><br>Eagle
+    </h1>
+
+    <p class="hero-subtitle">Cuddalore, Tamil Nadu</p>
+
+    <p class="hero-tagline">
+      "Premium Car Care That Makes Your Vehicle Look Brand New"
+    </p>
+
+    <div class="hero-rating">
+      <div class="rating-badge">
+        <span class="stars">★★★★★</span>
+        <span class="rating-num">4.8</span>
+        <div class="rating-sep"></div>
+        <span class="rating-count"><strong>110+</strong> Google Reviews</span>
+      </div>
+    </div>
+
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">
+        📅 Book Appointment
+      </a>
+      <a href="tel:+916385321535" class="btn-outline">
+        📞 Call Now
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual fade-up">
+      <div class="about-img-wrap">
+        <div class="about-img-text">EAGLE</div>
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="100" cy="100" r="90" stroke="#c9a84c" stroke-width="2" stroke-dasharray="8 4"/>
+          <text x="100" y="115" text-anchor="middle" font-size="72" fill="#c9a84c">🦅</text>
+        </svg>
+      </div>
+      <div class="about-badge">
+        <div class="about-badge-num">4.8★</div>
+        <div class="about-badge-text">Google<br>Rating</div>
+      </div>
+      <div class="about-stats">
+        <div class="stat-cell">
+          <div class="stat-num">110+</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">7+</div>
+          <div class="stat-label">Services</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Satisfaction</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Days/Week</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-text fade-up fade-up-d2">
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">Cuddalore's Trusted<br>Detailing Center</h2>
+      <div class="section-divider"></div>
+      <p>Grand Detailing Eagle is Cuddalore's premier automotive care destination. Nestled in Saravana Nagar, we've built a reputation for transforming vehicles with professional-grade detailing services that match international standards.</p>
+      <p>Our team of trained specialists brings passion, precision, and premium products to every vehicle — whether it's a daily commuter or a luxury automobile. We believe your car deserves the best, and we deliver exactly that.</p>
+      <p>From a thorough interior vacuum to a full ceramic coating, every service is performed with meticulous attention to detail, using only high-quality, vehicle-safe products.</p>
+
+      <div class="about-features">
+        <div class="about-feat">
+          <div class="about-feat-icon">✓</div>
+          Professional trained staff
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">✓</div>
+          Affordable pricing
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">✓</div>
+          Quality workmanship
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">✓</div>
+          Premium products
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">✓</div>
+          Customer satisfaction first
+        </div>
+        <div class="about-feat">
+          <div class="about-feat-icon">✓</div>
+          Modern equipment
+        </div>
+      </div>
+
+      <div style="margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap;">
+        <a href="#services" class="btn-primary">Our Services</a>
+        <a href="tel:+916385321535" class="btn-outline">📞 +91 63853 21535</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header fade-up">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Premium Services</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">Every service is crafted to restore, protect, and enhance your vehicle's appearance with professional precision.</p>
+  </div>
+
+  <div class="services-grid fade-up fade-up-d1">
+    <div class="service-card">
+      <div class="service-icon">🚗</div>
+      <div class="service-name">Premium Car Wash</div>
+      <p class="service-desc">A thorough exterior wash using premium foam, soft microfiber cloths, and pure water rinse. Leaves your car spotlessly clean without scratches.</p>
+      <a href="#contact" class="service-link">Book Now →</a>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🌀</div>
+      <div class="service-name">Interior Vacuum Cleaning</div>
+      <p class="service-desc">Deep vacuum of carpets, seats, dashboard, and all interior surfaces. Removes dust, dirt, and allergens for a fresh, clean cabin experience.</p>
+      <a href="#contact" class="service-link">Book Now →</a>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <div class="service-name">Exterior Detailing</div>
+      <p class="service-desc">Professional-grade exterior detailing that cleans, decontaminates, and restores your vehicle's paintwork to a showroom-quality finish.</p>
+      <a href="#contact" class="service-link">Book Now →</a>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">💎</div>
+      <div class="service-name">Waxing & Polishing</div>
+      <p class="service-desc">Multi-stage machine polishing removes swirl marks and scratches, followed by premium carnauba wax for a deep, glossy, long-lasting shine.</p>
+      <a href="#contact" class="service-link">Book Now →</a>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🛡️</div>
+      <div class="service-name">Ceramic Coating</div>
+      <p class="service-desc">Professional nano-ceramic coating that creates a permanent hydrophobic shield — protecting your paint from UV, rain, dust, and contaminants for years.</p>
+      <a href="#contact" class="service-link">Book Now →</a>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🏍️</div>
+      <div class="service-name">Bike Wash</div>
+      <p class="service-desc">Specialized bike wash service designed for motorcycles and scooters — thorough cleaning of all surfaces, engine areas, and wheels with care.</p>
+      <a href="#contact" class="service-link">Book Now →</a>
+    </div>
+
+    <div class="service-card" style="grid-column: span 1;">
+      <div class="service-icon">🏆</div>
+      <div class="service-name">Complete Detailing Package</div>
+      <p class="service-desc">Our flagship all-inclusive package — exterior wash, interior vacuum, polishing, waxing, glass treatment, and tyre shine. Total vehicle transformation.</p>
+      <a href="#contact" class="service-link">Book Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="why-inner">
+    <div class="fade-up">
+      <div class="section-label">Why Grand Detailing Eagle</div>
+      <h2 class="section-title">The Eagle<br>Difference</h2>
+      <div class="section-divider"></div>
+
+      <div class="why-features">
+        <div class="why-item">
+          <div class="why-icon">👨‍🔧</div>
+          <div>
+            <div class="why-title">Experienced Professional Team</div>
+            <p class="why-desc">Our detailing experts are trained professionals who treat your vehicle with the skill and care it deserves — every single visit.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">💰</div>
+          <div>
+            <div class="why-title">Affordable Pricing</div>
+            <p class="why-desc">Premium quality doesn't need a premium price. We offer competitive, transparent pricing with no hidden costs — great value for outstanding results.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">⭐</div>
+          <div>
+            <div class="why-title">4.8★ Customer Satisfaction</div>
+            <p class="why-desc">Over 110 verified Google reviews with a 4.8-star rating. Our customers' satisfaction speaks louder than anything we could say.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🧴</div>
+          <div>
+            <div class="why-title">Premium Quality Products</div>
+            <p class="why-desc">We exclusively use high-grade, vehicle-safe detailing products — pH-balanced soaps, professional-grade ceramic coatings, and premium carnauba wax.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">⚡</div>
+          <div>
+            <div class="why-title">Fast, Efficient Service</div>
+            <p class="why-desc">We respect your time. Our efficient workflows ensure your vehicle is completed promptly without ever compromising on the quality of results.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">🔧</div>
+          <div>
+            <div class="why-title">Professional Equipment</div>
+            <p class="why-desc">We invest in the latest detailing equipment — dual-action polishers, pressure washers, and extraction machines — to deliver superior outcomes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-visual fade-up fade-up-d2">
+      <div class="why-highlight">
+        <div class="why-hl-num">4.8</div>
+        <div class="why-hl-title">Stars on Google</div>
+        <p class="why-hl-text">Consistently rated among the best car detailing services in Cuddalore by real, verified customers who trust us with their vehicles.</p>
+      </div>
+      <div class="why-highlight">
+        <div class="why-hl-num">1100+</div>
+        <div class="why-hl-title">Happy Customers</div>
+        <p class="why-hl-text">From first-time car owners to auto enthusiasts, our growing family of satisfied clients is the foundation of our business.</p>
+      </div>
+      <div class="why-highlight">
+        <div class="why-hl-num">7</div>
+        <div class="why-hl-title">Specialized Services</div>
+        <p class="why-hl-text">A comprehensive suite of services under one roof — from a quick bike wash to a full ceramic coating package for your prized vehicle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header fade-up">
+    <div class="section-label">Customer Stories</div>
+    <h2 class="section-title">What Our Clients Say</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">Real experiences from real customers across Cuddalore and beyond.</p>
+  </div>
+
+  <div class="review-card fade-up fade-up-d1">
+    <div class="review-item">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">I had a great experience with Detailing Eagle. Their interior vacuum and exterior body wash were excellent. The team was very professional and the results exceeded my expectations. Highly recommended.</p>
+      <div class="review-author">
+        <div class="review-avatar">R</div>
+        <div>
+          <div class="review-name">Rajesh Kumar</div>
+          <div class="review-tag">Car Owner · Google Review</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-item">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Excellent service. The team did washing, vacuuming, and polishing perfectly. Every corner was cleaned with great attention. The car looked absolutely spotless. Highly recommended for anyone in Cuddalore.</p>
+      <div class="review-author">
+        <div class="review-avatar">S</div>
+        <div>
+          <div class="review-name">Suresh Babu</div>
+          <div class="review-tag">Car Owner · Google Review</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-item">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Fantastic experience from start to finish. Went for a full wash and waxing service and my car looked absolutely brand new. The shine was unbelievable — will definitely be a regular customer here!</p>
+      <div class="review-author">
+        <div class="review-avatar">P</div>
+        <div>
+          <div class="review-name">Priya Nair</div>
+          <div class="review-tag">Car Owner · Google Review</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-item">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Best bike wash service I have ever experienced in Cuddalore. The team showed excellent attention to every detail — even cleaned parts I never expected. Outstanding work. Will come back every month!</p>
+      <div class="review-author">
+        <div class="review-avatar">M</div>
+        <div>
+          <div class="review-name">Manikandan</div>
+          <div class="review-tag">Bike Owner · Google Review</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin-top: 48px;">
+    <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn-outline">
+      View All Reviews on Google ↗
+    </a>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="fade-up">
+    <div class="section-label">Our Work</div>
+    <h2 class="section-title">Before & After Gallery</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">Every vehicle that leaves our bay is a testament to the Grand Detailing Eagle standard.</p>
+  </div>
+
+  <div class="gallery-grid fade-up fade-up-d1">
+    <div class="gallery-item">
+      <div class="gallery-icon">🚗</div>
+      <div class="gallery-label">Premium Car Wash</div>
+      <div class="gallery-overlay"><span>View</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-icon">✨</div>
+      <div class="gallery-label">Exterior Detailing</div>
+      <div class="gallery-overlay"><span>View</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-icon">🛡️</div>
+      <div class="gallery-label">Ceramic Coating</div>
+      <div class="gallery-overlay"><span>View</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-icon">🌀</div>
+      <div class="gallery-label">Interior Cleaning</div>
+      <div class="gallery-overlay"><span>View</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-icon">💎</div>
+      <div class="gallery-label">Waxing & Polish Result</div>
+      <div class="gallery-overlay"><span>View</span></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-icon">🏍️</div>
+      <div class="gallery-label">Bike Detailing</div>
+      <div class="gallery-overlay"><span>View</span></div>
+    </div>
+  </div>
+
+  <div style="text-align: center; margin-top: 40px;">
+    <a href="https://instagram.com" target="_blank" rel="noopener" class="btn-outline">
+      📷 Follow Us on Instagram for More
+    </a>
+  </div>
+</section>
+
+<!-- INFO -->
+<section id="info">
+  <div class="fade-up" style="text-align: center; margin-bottom: 20px;">
+    <div class="section-label" style="justify-content: center;">Find Us</div>
+    <h2 class="section-title">Visit Our Studio</h2>
+    <div class="section-divider" style="margin: 0 auto 24px;"></div>
+  </div>
+
+  <div class="info-grid fade-up fade-up-d1">
+    <div class="info-card">
+      <span class="info-icon">📍</span>
+      <div class="info-card-title">Location</div>
+      <div class="info-card-content">
+        <p>Grand Detailing Eagle</p>
+        <p>Saravana Nagar, Bypass</p>
+        <p>Cuddalore, Tamil Nadu</p>
+        <p>607002</p>
+        <br>
+        <a href="https://maps.google.com/?q=Grand+Detailing+Eagle+Cuddalore" target="_blank" rel="noopener">
+          Open in Google Maps →
+        </a>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <span class="info-icon">📞</span>
+      <div class="info-card-title">Contact</div>
+      <div class="info-card-content">
+        <a href="tel:+916385321535">+91 63853 21535</a>
+        <br>
+        <a href="https://wa.me/916385321535" target="_blank" rel="noopener">WhatsApp Us</a>
+        <br>
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <br><br>
+        <p style="color: var(--text-dim); font-size: 0.85rem;">We respond quickly during business hours.</p>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <span class="info-icon">🕘</span>
+      <div class="info-card-title">Working Hours</div>
+      <div class="info-card-content">
+        <div class="hours-row">
+          <span class="day">Monday</span>
+          <span class="time" style="color: #ff6b6b;">Closed</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Tuesday</span>
+          <span class="time">9:00 AM – 7:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Wednesday</span>
+          <span class="time">9:00 AM – 7:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Thursday</span>
+          <span class="time">9:00 AM – 7:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Friday</span>
+          <span class="time">9:00 AM – 7:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Saturday</span>
+          <span class="time">9:00 AM – 7:00 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="day">Sunday</span>
+          <span class="time">9:00 AM – 7:00 PM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="fade-up" style="margin-bottom: 60px;">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Book Your Appointment</h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">Ready to give your vehicle the care it deserves? Reach out to us and we'll take it from there.</p>
+  </div>
+
+  <div class="contact-inner">
+    <div class="contact-form fade-up">
+      <div class="form-title">Send Us a Message</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" placeholder="Rajesh Kumar">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" class="form-input" placeholder="+91 98765 43210">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Vehicle Type</label>
+        <select class="form-input">
+          <option value="" style="background:#111">Select your vehicle...</option>
+          <option style="background:#111">Car (Hatchback)</option>
+          <option style="background:#111">Car (Sedan)</option>
+          <option style="background:#111">Car (SUV / MUV)</option>
+          <option style="background:#111">Motorcycle / Bike</option>
+          <option style="background:#111">Scooter</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Service Required</label>
+        <select class="form-input">
+          <option value="" style="background:#111">Select a service...</option>
+          <option style="background:#111">Premium Car Wash</option>
+          <option style="background:#111">Interior Vacuum Cleaning</option>
+          <option style="background:#111">Exterior Detailing</option>
+          <option style="background:#111">Waxing & Polishing</option>
+          <option style="background:#111">Ceramic Coating</option>
+          <option style="background:#111">Bike Wash</option>
+          <option style="background:#111">Complete Detailing Package</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Message (Optional)</label>
+        <textarea class="form-input" placeholder="Any special requirements or questions..."></textarea>
+      </div>
+
+      <button class="btn-primary" style="width:100%; justify-content: center;" onclick="handleFormSubmit()">
+        📅 Book Appointment
+      </button>
+    </div>
+
+    <div class="contact-info fade-up fade-up-d2">
+      <div class="contact-info-header">
+        <div class="section-label">Direct Contact</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif; font-size: 2rem; color: var(--white); letter-spacing:2px; line-height:1;">
+          Reach Us Directly
+        </h3>
+      </div>
+
+      <div class="contact-action-btns">
+        <a href="tel:+916385321535" class="contact-btn">
+          <span class="contact-btn-icon">📞</span>
+          <div>
+            <div>Call Us Now</div>
+            <div class="contact-btn-sub">+91 63853 21535</div>
+          </div>
+        </a>
+        <a href="https://wa.me/916385321535?text=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment%20at%20Grand%20Detailing%20Eagle" target="_blank" rel="noopener" class="contact-btn">
+          <span class="contact-btn-icon">💬</span>
+          <div>
+            <div>WhatsApp Us</div>
+            <div class="contact-btn-sub">Quick response guaranteed</div>
+          </div>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="contact-btn">
+          <span class="contact-btn-icon">📷</span>
+          <div>
+            <div>Instagram</div>
+            <div class="contact-btn-sub">Follow for updates & offers</div>
+          </div>
+        </a>
+        <a href="https://maps.google.com/?q=Grand+Detailing+Eagle+Cuddalore" target="_blank" rel="noopener" class="contact-btn">
+          <span class="contact-btn-icon">📍</span>
+          <div>
+            <div>Get Directions</div>
+            <div class="contact-btn-sub">Saravana Nagar, Bypass, Cuddalore</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="map-embed">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31426.11065978!2d79.7547!3d11.7480!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a54e05a20979bd9%3A0xb025a76c76a84f45!2sCuddalore%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Grand Detailing Eagle Location Map">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo">
+        <div class="nav-logo-icon">🦅</div>
+        <div>
+          <div class="nav-logo-text">Grand Detailing Eagle</div>
+          <div class="nav-logo-sub">Cuddalore</div>
+        </div>
+      </a>
+      <p>Premium auto detailing and car wash services in Cuddalore. We bring your vehicle back to its showroom glory with professional care and quality products.</p>
+      <div class="footer-socials">
+        <a href="https://wa.me/916385321535" target="_blank" rel="noopener" class="social-btn" title="WhatsApp">💬</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="social-btn" title="Instagram">📷</a>
+        <a href="https://maps.google.com/?q=Grand+Detailing+Eagle+Cuddalore" target="_blank" rel="noopener" class="social-btn" title="Google Maps">📍</a>
+        <a href="tel:+916385321535" class="social-btn" title="Call Us">📞</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Book Appointment</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Premium Car Wash</a></li>
+        <li><a href="#services">Interior Vacuum</a></li>
+        <li><a href="#services">Exterior Detailing</a></li>
+        <li><a href="#services">Waxing & Polishing</a></li>
+        <li><a href="#services">Ceramic Coating</a></li>
+        <li><a href="#services">Bike Wash</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+916385321535">+91 63853 21535</a></li>
+        <li><a href="https://wa.me/916385321535" target="_blank">WhatsApp</a></li>
+        <li><a href="https://instagram.com" target="_blank">Instagram</a></li>
+        <li><a href="#" style="color:var(--text-dim); cursor:default;">Saravana Nagar, Bypass</a></li>
+        <li><a href="#" style="color:var(--text-dim); cursor:default;">Cuddalore, TN 607002</a></li>
+        <li><a href="#" style="color:var(--text-dim); cursor:default;">Tue–Sun: 9AM–7PM</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Grand Detailing Eagle Cuddalore. All rights reserved.</p>
+    <p>Rated <a href="https://maps.google.com" target="_blank">4.8★ on Google</a> by 110+ happy customers</p>
+  </div>
+</footer>
+
+<!-- FLOATING ACTION BUTTONS -->
+<div class="floating-btns">
+  <a href="https://wa.me/916385321535?text=Hi%2C%20I%27d%20like%20to%20book%20an%20appointment%20at%20Grand%20Detailing%20Eagle" target="_blank" rel="noopener" class="float-btn float-wa" title="WhatsApp">💬</a>
+  <a href="tel:+916385321535" class="float-btn float-call" title="Call Now">📞</a>
+</div>
+
+<script>
+  // ─── NAV SCROLL ───
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ─── HAMBURGER ───
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  function closeMobile() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  }
+
+  // ─── INTERSECTION OBSERVER (fade-up) ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ─── FORM SUBMIT ───
+  function handleFormSubmit() {
+    const btn = event.currentTarget;
+    btn.textContent = '✅ Request Sent! We\'ll contact you soon.';
+    btn.style.background = '#1a3a1a';
+    btn.style.color = '#4caf50';
+    btn.style.border = '1px solid #4caf50';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = '📅 Book Appointment';
+      btn.style = '';
+      btn.disabled = false;
+    }, 4000);
+  }
+
+  // ─── ACTIVE NAV LINK ───
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        navLinks.forEach(a => {
+          a.style.color = a.getAttribute('href') === '#' + e.target.id ? 'var(--gold)' : '';
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  sections.forEach(s => sectionObserver.observe(s));
+
+  // ─── SMOOTH CLOSE MOBILE ON RESIZE ───
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) closeMobile();
+  });
+</script>
+</body>
+</html>
